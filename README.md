@@ -15,7 +15,7 @@ live-audit-doc/
 ├── references/
 │   ├── e2e-live-test.md             # token injection, per-step capture, DB side-effect check
 │   ├── audit-checklist.md           # 3 defect classes w/ real failure signatures
-│   ├── real-money-and-deploy.md     # backup / surgical patch / EC2·psql·pm2 / zero-residue
+│   ├── safe-change-and-deploy.md    # backup / patch-not-overwrite / verify / zero-residue (generic)
 │   └── manual-and-report.md         # deliverable formats + rules
 ├── templates/
 │   ├── customer-manual.html         # Phase-3 customer manual skeleton
@@ -72,6 +72,7 @@ verify this feature / audit 清楚". You can also invoke it explicitly: type
 
 - `scripts/e2e_probe.py` needs Python Playwright: `pip install playwright &&
   playwright install chromium`.
-- The environment cheatsheet in `references/real-money-and-deploy.md` uses our
-  (Wild91) EC2/psql/pm2 conventions as a worked example — adapt hosts/paths per
-  project. The methodology is project-agnostic.
+- The skill is **project-agnostic** — it supplies the *method*. Project-specific
+  details (hosts, SSH, DB client, deploy/restart commands, auth shape, brand
+  rules) belong in **that project's own CLAUDE.md / runbook**; the skill reads
+  and applies those. Nothing here assumes any particular product or domain.

@@ -7,7 +7,7 @@ customer-facing location.
 
 ## Phase 3 — Customer user manual (`templates/customer-manual.html`)
 
-Audience: the operator / merchant / end-customer. They must be able to DO the
+Audience: the operator / administrator / end-user. They must be able to DO the
 task by following it.
 
 Rules:

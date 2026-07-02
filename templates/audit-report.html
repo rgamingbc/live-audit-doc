@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E2E + Live Audit 報告 — 【功能名稱】</title>
+<!--
+  Phase-4 INTERNAL report template (live-audit-doc skill).
+  INTERNAL ONLY — never deploy to a customer help path.
+  Full truth + evidence. Replace [方括號] 佔位符.
+-->
+<style>
+  :root{--ink:#111;--ink-2:#555;--line:#e2e2e2;--bg:#fafafa;--card:#fff;
+    --crit:#b91c1c;--high:#c2410c;--med:#a16207;--low:#3f6212;--ok:#15803d;
+    --font:"PingFang SC","Microsoft YaHei","SF Mono",ui-monospace,monospace;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:14px}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+  h1{font-size:22px} .meta{color:var(--ink-2);font-size:13px;margin:6px 0 20px}
+  h2{font-size:16px;margin:24px 0 10px;border-left:4px solid #333;padding-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  th{background:#333;color:#fff;text-align:left;padding:8px 10px}
+  td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+  tr:nth-child(even){background:#f3f3f3}
+  .pass{color:var(--ok);font-weight:700}.fail{color:var(--crit);font-weight:700}
+  .sev{display:inline-block;padding:1px 8px;border-radius:4px;color:#fff;font-size:11px;font-weight:700}
+  .s-crit{background:var(--crit)}.s-high{background:var(--high)}.s-med{background:var(--med)}.s-low{background:var(--low)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+  code,pre{background:#f0f0f0;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px}
+  pre{padding:10px;overflow:auto} img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+  .kv{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>E2E + Live Audit 報告 — 【功能名稱】</h1>
+  <div class="meta">環境 【prod host】 · 日期 【YYYY-MM-DD】 · Bundle/Commit 【hash】 · 🔒 INTERNAL</div>
+
+  <h2>§1 Scope</h2>
+  <div class="card">
+    <div class="kv">改動:【咩功能/改動】</div>
+    <div class="kv">檔案:【path:line, ...】</div>
+    <div class="kv">環境:【host / merchant / role】</div>
+  </div>
+
+  <h2>§2 E2E Step Table</h2>
+  <table>
+    <tr><th>#</th><th>步驟</th><th>預期</th><th>實際</th><th>結果</th><th>截圖</th></tr>
+    <tr><td>1</td><td>【step】</td><td>【expected】</td><td>【actual】</td><td class="pass">PASS</td><td>【shot-01.png】</td></tr>
+    <tr><td>2</td><td>【step】</td><td>【expected】</td><td>【actual】</td><td class="fail">FAIL</td><td>【shot-02.png】</td></tr>
+  </table>
+
+  <h2>§3 Findings(按嚴重度)</h2>
+  <table>
+    <tr><th>嚴重</th><th>位置</th><th>症狀</th><th>根因</th><th>修正</th><th>已驗?</th></tr>
+    <tr><td><span class="sev s-crit">CRIT</span></td><td>【file:line】</td><td>【假成功/漏洩/500…】</td><td>【root cause】</td><td>【fix】</td><td class="pass">✓</td></tr>
+    <tr><td><span class="sev s-high">HIGH</span></td><td>【…】</td><td>【…】</td><td>【…】</td><td>【…】</td><td>【…】</td></tr>
+  </table>
+  <p class="kv">CRIT = 錢計錯 / auth bypass / 跨租戶洩漏 / 假成功。CRIT+HIGH 未清唔可宣布 done。</p>
+
+  <h2>§4 Datastore 證據(錢/資料流)</h2>
+  <pre>before:  SELECT balance FROM ... = 【】
+action:  【真 UI/API 操作】
+after:   SELECT balance FROM ... = 【】   ← 有變 = 真;冇變 = 假成功
+residue: SELECT ... = 0 rows            ← 測試資料已清,零殘留</pre>
+
+  <h2>§5 Deploy Notes</h2>
+  <div class="card">
+    <div class="kv">Bundle / Commit:【hash】</div>
+    <div class="kv">Backup:【/tmp/....bak-...】</div>
+    <div class="kv">Rollback:<code>【command】</code></div>
+    <div class="kv">Health:【200】 · 零回歸 spot-check:【…】</div>
+  </div>
+
+  <h2>§6 Open / 建議</h2>
+  <ul><li class="kv">【deferred item + 原因】</li></ul>
+</div>
+</body>
+</html>

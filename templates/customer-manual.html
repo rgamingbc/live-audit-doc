@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【功能名稱】使用說明書</title>
+<!--
+  Phase-3 CUSTOMER MANUAL template (live-audit-doc skill).
+  RULES: real screenshots · customer's language · NO emoji · NO raw code/API/SQL.
+  Replace每個 [方括號] 佔位符. 截圖用 <img> 指向真截圖,或 base64 data-URI 內嵌.
+  Match the product's own theme tokens if it has one (do NOT invent a new palette).
+-->
+<style>
+  :root{
+    --ink:#1f2430; --ink-2:#55607a; --line:#e6e9f0; --card:#fff; --bg:#f6f7fb;
+    --accent:#2b6cb0; --ok:#2f855a; --warn:#c05621;
+    --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:2px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+  h1{font-size:26px;font-weight:800}
+  .sub{color:var(--ink-2);font-size:14px;margin-top:6px}
+  h2{font-size:18px;margin:26px 0 8px;color:var(--accent)}
+  .lead{color:var(--ink-2);margin-bottom:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);
+    color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:14px;margin-right:8px}
+  .step h3{display:inline;font-size:16px;font-weight:700}
+  .step p{color:var(--ink-2);margin:10px 0}
+  .step img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+  .faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .faq dt{font-weight:700;margin-top:12px}
+  .faq dt:first-child{margin-top:0}
+  .faq dd{color:var(--ink-2);margin:4px 0 0}
+  .note{border-left:3px solid var(--warn);background:#fffaf3;padding:10px 14px;border-radius:0 8px 8px 0;color:#7a4a12;margin:14px 0}
+  footer{margin-top:34px;color:var(--ink-2);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>【功能名稱】使用說明書</h1>
+    <div class="sub">【產品 / 品牌】 · 更新 【YYYY-MM-DD】</div>
+  </header>
+
+  <p class="lead">【一至兩句:呢個功能係做咩、幫用戶解決咩】</p>
+
+  <h2>操作步驟</h2>
+
+  <div class="step">
+    <span class="n">1</span><h3>【步驟標題】</h3>
+    <p>【簡短指示:撳邊度、填咩、會見到咩】</p>
+    <img src="【screenshots/step-01.png 或 data:image/png;base64,...】" alt="步驟 1">
+  </div>
+
+  <div class="step">
+    <span class="n">2</span><h3>【步驟標題】</h3>
+    <p>【指示】</p>
+    <img src="【screenshots/step-02.png】" alt="步驟 2">
+  </div>
+
+  <!-- 逐步複製上面 .step,一步一截圖 -->
+
+  <div class="note">【提示 / 注意事項,例如:某欄可留空、某動作不可逆,用平實語言,唔好出現任何代碼】</div>
+
+  <h2>常見問題</h2>
+  <dl class="faq">
+    <dt>【問題一?】</dt><dd>【答案】</dd>
+    <dt>【問題二?】</dt><dd>【答案】</dd>
+  </dl>
+
+  <footer>【品牌】 · 本說明書由系統驗證後生成</footer>
+</div>
+</body>
+</html>
